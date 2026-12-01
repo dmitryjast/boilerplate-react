@@ -28,6 +28,7 @@ import Notifications from "./pages/Dashboard/Profile/Notifications/Notifications
 import Billing from "./pages/Dashboard/Profile/Billing/Billing";
 import DashboardNotFound from "./pages/Dashboard/NotFound/DashboardNotFound";
 
+import Unsubscribe from "./pages/UnsubscribePage/Unsubscribe";
 import Elements from "./pages/ElementsPage/Elements";
 import NotFound from "./pages/NotFoundPage/NotFound";
 
@@ -57,6 +58,7 @@ function App() {
           {/* Email change links — work logged in or not */}
           <Route path="/confirm-email-change" element={<ConfirmEmailChange />} />
           <Route path="/cancel-email-change" element={<CancelEmailChange />} />
+          <Route path="/unsubscribe" element={<Unsubscribe />} />
 
           {/* Public Routes */}
           <Route path="/" element={<Home />} />

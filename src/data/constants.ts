@@ -262,4 +262,9 @@ export const COOKIE_CATEGORIES = [
     { key: 'marketing', label: 'Marketing', description: 'Used to show relevant ads and measure the effectiveness of our campaigns.' },
 ] as const
 
+export const NOTIFICATION_CATEGORIES = [
+    { key: 'productUpdates', label: 'Product updates', description: 'New features and important changes.' },
+    { key: 'tips', label: 'Tips and tutorials', description: 'Occasional guides to get more out of the app.' },
+] as const
+
 export const SITE_NAME = 'React Boilerplate'

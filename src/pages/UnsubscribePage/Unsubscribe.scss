@@ -1,0 +1,23 @@
+.section-unsubscribe {
+    .container {
+        .section-inner {
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            > p {
+                color: var(--color-text-secondary);
+                overflow-wrap: anywhere;
+                strong {
+                    color: var(--color-text);
+                    font-weight: 600;
+                }
+            }
+            .error-message {
+                color: var(--color-error);
+                font-size: 14px;
+            }
+        }
+    }
+}

@@ -1,6 +1,6 @@
 import api from "../axios"
 import type { MeResponse } from '../auth/auth.types'
-import type { UpdateMeRequest, ChangeEmailRequest, ChangeEmailResponse, DeleteMeRequest } from './users.types'
+import type { UpdateMeRequest, ChangeEmailRequest, ChangeEmailResponse, DeleteMeRequest, NotificationPreferences } from './users.types'
 
 export const usersApi = {
     updateMe: (data: UpdateMeRequest) =>
@@ -23,4 +23,10 @@ export const usersApi = {
 
     removePicture: () =>
         api.delete<MeResponse>('/users/me/picture'),
+
+    getNotifications: () =>
+        api.get<NotificationPreferences>('/users/me/notifications'),
+
+    updateNotifications: (data: Partial<NotificationPreferences>) =>
+        api.patch<NotificationPreferences>('/users/me/notifications', data),
 }

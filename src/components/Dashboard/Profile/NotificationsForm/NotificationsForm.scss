@@ -1,0 +1,62 @@
+.notifications-form {
+    .notifications-list {
+        display: flex;
+        flex-direction: column;
+        max-width: 640px;
+        padding: 0;
+        list-style-type: none;
+        .notification-item {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--color-border);
+            &:first-child {
+                padding-top: 0;
+            }
+            &:last-child {
+                padding-bottom: 0;
+                border-bottom: none;
+            }
+            .notification-text {
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                .notification-title {
+                    font-size: 14px;
+                    font-weight: 500;
+                    line-height: 20px;
+                    cursor: pointer;
+                }
+                p {
+                    color: var(--color-text-secondary);
+                    font-size: 13px;
+                    line-height: 18px;
+                }
+            }
+        }
+    }
+    .notifications-error {
+        margin-top: 12px;
+        color: var(--color-error);
+        font-size: 14px;
+    }
+    .content-block-footer {
+        .form-message {
+            margin-right: auto;
+            font-size: 14px;
+            line-height: 20px;
+            &.error {
+                color: var(--color-error);
+            }
+            &.success {
+                color: #15803D;
+            }
+        }
+        .button {
+            width: fit-content;
+        }
+    }
+}

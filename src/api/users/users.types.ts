@@ -15,6 +15,11 @@ export interface DeleteMeRequest {
     currentPassword: string
 }
 
+export interface NotificationPreferences {
+    productUpdates: boolean
+    tips: boolean
+}
+
 // Responses
 
 export interface ChangeEmailResponse {
