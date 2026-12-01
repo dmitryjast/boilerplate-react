@@ -8,7 +8,8 @@ import type {
     ForgotPasswordRequest,
     ResetPasswordRequest,
     ConfirmEmailChangeRequest,
-    CancelEmailChangeRequest
+    CancelEmailChangeRequest,
+    ChangePasswordRequest
 } from './auth.types'
 
 export const authApi = { // Group in one object with functions and methods
@@ -44,5 +45,11 @@ export const authApi = { // Group in one object with functions and methods
 
     cancelEmailChange: (data: CancelEmailChangeRequest) =>
         api.post('/auth/cancel-email-change', data),
+
+    changePassword: (data: ChangePasswordRequest) =>
+        api.post('/auth/change-password', data),
+
+    endOtherSessions: () =>
+        api.delete('/auth/sessions'),
 }
 

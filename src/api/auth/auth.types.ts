@@ -37,6 +37,12 @@ export interface CancelEmailChangeRequest {
     token: string
 }
 
+export interface ChangePasswordRequest {
+    currentPassword: string
+    newPassword: string
+    logoutOtherDevices: boolean
+}
+
 // Responses
 
 export interface AuthResponse {

@@ -1,0 +1,18 @@
+.sign-out-other-devices {
+    .content-block-footer {
+        .form-message {
+            margin-right: auto;
+            font-size: 14px;
+            line-height: 20px;
+            &.error {
+                color: var(--color-error);
+            }
+            &.success {
+                color: #15803D;
+            }
+        }
+        .button {
+            width: fit-content;
+        }
+    }
+}

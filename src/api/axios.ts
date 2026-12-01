@@ -16,6 +16,23 @@ api.interceptors.request.use((config) => {
     return config
 })
 
+let refreshPromise: Promise<string> | null = null
+
+const refreshAccessToken = () => {
+    if(!refreshPromise) {
+        refreshPromise = api.post('/auth/refresh')
+            .then((response) => {
+                const newToken = response.data.accessToken
+                localStorage.setItem('accessToken', newToken)
+                return newToken
+            })
+            .finally(() => {
+                refreshPromise = null
+            })
+    }
+    return refreshPromise
+}
+
 // Response interceptor — refresh token on 401
 api.interceptors.response.use(
     (response) => response,
@@ -26,9 +43,7 @@ api.interceptors.response.use(
             originalRequest._retry = true // Mark request as retried to prevent infinite loop. Objects are passed by reference, so this change will be visible on next interceptor call
 
             try {
-                const response = await api.post('/auth/refresh')
-                const newToken = response.data.accessToken
-                localStorage.setItem('accessToken', newToken)
+                const newToken = await refreshAccessToken()
                 originalRequest.headers.Authorization = `Bearer ${newToken}` // Update request titl with new token
                 return api(originalRequest)
             } catch {

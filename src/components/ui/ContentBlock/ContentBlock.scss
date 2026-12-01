@@ -10,6 +10,12 @@
         @media (max-width: 767px) {
             padding: 16px 16px 0;
         }
+        &:not(:has(+ .content-block-body)) {
+            padding-bottom: 24px;
+            @media (max-width: 767px) {
+                padding-bottom: 16px;
+            }
+        }
         .content-block-title {
             font-size: 16px;
             line-height: 24px;
