@@ -14,4 +14,13 @@ export const usersApi = {
 
     deleteMe: (data: DeleteMeRequest) =>
         api.delete('/users/me', { data }),
+
+    uploadPicture: (file: File) => {
+        const formData = new FormData()
+        formData.append('picture', file)
+        return api.post<MeResponse>('/users/me/picture', formData)
+    },
+
+    removePicture: () =>
+        api.delete<MeResponse>('/users/me/picture'),
 }

@@ -1,31 +1,4 @@
 .profile-info-form {
-    .profile-info-user {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        margin-bottom: 24px;
-        .user-info {
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            .user-name,
-            .user-email {
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-            }
-            .user-name {
-                font-size: 16px;
-                font-weight: 600;
-                line-height: 24px;
-            }
-            .user-email {
-                color: var(--color-text-secondary);
-                font-size: 14px;
-                line-height: 20px;
-            }
-        }
-    }
     .profile-info-fields {
         display: flex;
         flex-direction: column;

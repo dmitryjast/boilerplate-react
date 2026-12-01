@@ -9,7 +9,7 @@ import { profileSchema, type ProfileFormData } from '../../../../schemas/profile
 import ContentBlock from '../../../ui/ContentBlock/ContentBlock';
 import Input from '../../../ui/Input/Input';
 import Button from '../../../ui/Button/Button';
-import Avatar from '../../../ui/Avatar/Avatar';
+import ProfilePicture from '../ProfilePicture/ProfilePicture';
 
 import './ProfileInfoForm.scss';
 
@@ -63,13 +63,7 @@ export default function ProfileInfoForm() {
                     </>
                 }
             >
-                <div className='profile-info-user'>
-                    <Avatar name={user?.name} src={user?.userPicture} size={56} />
-                    <div className='user-info'>
-                        <span className='user-name'>{user?.name}</span>
-                        <span className='user-email'>{user?.email}</span>
-                    </div>
-                </div>
+                <ProfilePicture />
                 <div className='profile-info-fields'>
                     <Input
                         id='profile-name'
