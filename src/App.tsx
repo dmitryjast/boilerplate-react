@@ -15,6 +15,8 @@ import Register from "./pages/Auth/Register/Register";
 import Forgot from "./pages/Auth/Forgot/Forgot";
 import ResetPassword from "./pages/Auth/ResetPassword/ResetPassword";
 import VerifyEmail from "./pages/Auth/VerifyEmail/VerifyEmail";
+import ConfirmEmailChange from "./pages/Auth/ConfirmEmailChange/ConfirmEmailChange";
+import CancelEmailChange from "./pages/Auth/CancelEmailChange/CancelEmailChange";
 
 import Policy from "./pages/PolicyPages/Policy";
 
@@ -51,6 +53,10 @@ function App() {
           <Route element={<AuthRoute requireAuth />}>
             <Route path="/verify-email" element={<VerifyEmail />} />
           </Route>
+
+          {/* Email change links — work logged in or not */}
+          <Route path="/confirm-email-change" element={<ConfirmEmailChange />} />
+          <Route path="/cancel-email-change" element={<CancelEmailChange />} />
 
           {/* Public Routes */}
           <Route path="/" element={<Home />} />

@@ -1,0 +1,18 @@
+.section-cancel-email-change {
+    .container {
+        .section-inner {
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            > p {
+                color: var(--color-text-secondary);
+            }
+            .error-message {
+                color: var(--color-error);
+                font-size: 14px;
+            }
+        }
+    }
+}

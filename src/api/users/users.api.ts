@@ -1,0 +1,17 @@
+import api from "../axios"
+import type { MeResponse } from '../auth/auth.types'
+import type { UpdateMeRequest, ChangeEmailRequest, ChangeEmailResponse, DeleteMeRequest } from './users.types'
+
+export const usersApi = {
+    updateMe: (data: UpdateMeRequest) =>
+        api.patch<MeResponse>('/users/me', data),
+
+    requestEmailChange: (data: ChangeEmailRequest) =>
+        api.post<ChangeEmailResponse>('/users/me/email', data),
+
+    cancelEmailChange: () =>
+        api.delete('/users/me/email'),
+
+    deleteMe: (data: DeleteMeRequest) =>
+        api.delete('/users/me', { data }),
+}

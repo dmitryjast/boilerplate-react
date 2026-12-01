@@ -1,0 +1,59 @@
+.profile-info-form {
+    .profile-info-user {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+        .user-info {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            .user-name,
+            .user-email {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .user-name {
+                font-size: 16px;
+                font-weight: 600;
+                line-height: 24px;
+            }
+            .user-email {
+                color: var(--color-text-secondary);
+                font-size: 14px;
+                line-height: 20px;
+            }
+        }
+    }
+    .profile-info-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        max-width: 640px;
+        .fields-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            @media (max-width: 767px) {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+    .content-block-footer {
+        .form-message {
+            margin-right: auto;
+            font-size: 14px;
+            line-height: 20px;
+            &.error {
+                color: var(--color-error);
+            }
+            &.success {
+                color: #15803D;
+            }
+        }
+        .button {
+            width: fit-content;
+        }
+    }
+}

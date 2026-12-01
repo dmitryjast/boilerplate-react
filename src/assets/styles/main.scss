@@ -469,6 +469,16 @@ form {
             border-color: var(--color-border-hover);
         }
     }
+    &.btn-danger {
+        background: var(--color-error);
+        color: #FFF;
+        &:hover {
+            background: #B91C1C;
+        }
+        &:focus-visible {
+            box-shadow: var(--focus-ring-error);
+        }
+    }
 }
 
 /* Main CSS - END */

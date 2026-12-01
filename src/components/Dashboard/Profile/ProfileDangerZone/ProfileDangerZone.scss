@@ -1,0 +1,60 @@
+.profile-danger-zone {
+    gap: 0;
+    .danger-row {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        @media (max-width: 767px) {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 16px;
+        }
+        .danger-text {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            .danger-title {
+                font-size: 16px;
+                line-height: 24px;
+            }
+            p {
+                color: var(--color-text-secondary);
+                font-size: 14px;
+                line-height: 20px;
+            }
+            .danger-note {
+                margin-top: 4px;
+                color: var(--color-error);
+            }
+        }
+        .button {
+            flex-shrink: 0;
+            @media (max-width: 767px) {
+                width: 100%;
+            }
+        }
+    }
+    .danger-confirm {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        max-width: 640px;
+        margin-top: 24px;
+        .error-message {
+            color: var(--color-error);
+            font-size: 14px;
+        }
+        .danger-actions {
+            display: flex;
+            gap: 12px;
+            @media (max-width: 767px) {
+                flex-direction: column-reverse;
+                .button {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}

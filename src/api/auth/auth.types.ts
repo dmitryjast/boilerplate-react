@@ -26,6 +26,17 @@ export interface ResetPasswordRequest {
     newPassword: string
 }
 
+export interface ConfirmEmailChangeRequest {
+    userId: number
+    token: string
+    logoutOtherDevices: boolean
+}
+
+export interface CancelEmailChangeRequest {
+    userId: number
+    token: string
+}
+
 // Responses
 
 export interface AuthResponse {
@@ -41,6 +52,7 @@ export interface MeResponse {
     lastName: string | null
     userPicture: string | null
     verifiedAt: Date | null
+    pendingEmail: string | null
     createdAt: Date
     updatedAt: Date
 }

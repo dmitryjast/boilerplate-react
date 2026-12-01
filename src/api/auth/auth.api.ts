@@ -6,7 +6,9 @@ import type {
     MeResponse,
     VerifyEmailRequest,
     ForgotPasswordRequest,
-    ResetPasswordRequest
+    ResetPasswordRequest,
+    ConfirmEmailChangeRequest,
+    CancelEmailChangeRequest
 } from './auth.types'
 
 export const authApi = { // Group in one object with functions and methods
@@ -36,5 +38,11 @@ export const authApi = { // Group in one object with functions and methods
 
     resetPassword: (data: ResetPasswordRequest) => 
         api.post('/auth/reset-password', data),
+
+    confirmEmailChange: (data: ConfirmEmailChangeRequest) =>
+        api.post('/auth/confirm-email-change', data),
+
+    cancelEmailChange: (data: CancelEmailChangeRequest) =>
+        api.post('/auth/cancel-email-change', data),
 }
 

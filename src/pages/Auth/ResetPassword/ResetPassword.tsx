@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { isAxiosError } from 'axios'
 import { authApi } from '../../../api/auth/auth.api'
 import { resetPasswordSchema, type ResetPasswordFormData } from '../../../schemas/reset-password.schema'
@@ -19,13 +19,22 @@ export default function ResetPassword() {
 
     const title = 'Reset Password'
     const navigate = useNavigate()
+    const { pathname } = useLocation()
     const [searchParams] = useSearchParams()
     const [success, setSuccess] = useState(false)
     const [serverError, setServerError] = useState<string | null>(null)
 
-    const token = searchParams.get('token')
-    const userId = searchParams.get('userId')
+    const [{ token, userId }] = useState(() => ({
+        token: searchParams.get('token'),
+        userId: searchParams.get('userId'),
+    }))
     const isValidLink = !!token && /^\d+$/.test(userId ?? '')
+
+    useEffect(() => {
+        if(searchParams.has('token') || searchParams.has('userId')) {
+            navigate(pathname, { replace: true })
+        }
+    }, [searchParams, pathname, navigate])
 
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<ResetPasswordFormData>({
         resolver: zodResolver(resetPasswordSchema)

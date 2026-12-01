@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { useSearchParams, useNavigate } from 'react-router-dom'
+import { useSearchParams, useNavigate, useLocation } from 'react-router-dom'
 import { isAxiosError } from 'axios'
 import { useAuth } from '../../../context/AuthContext'
 import { authApi } from '../../../api/auth/auth.api'
@@ -11,10 +11,13 @@ export default function VerificationForm() {
 
     const { user, refreshUser } = useAuth()
     const navigate = useNavigate()
+    const { pathname } = useLocation()
     const [searchParams] = useSearchParams()
 
-    const token = searchParams.get('token')
-    const userId = searchParams.get('userId')
+    const [{ token, userId }] = useState(() => ({
+        token: searchParams.get('token'),
+        userId: searchParams.get('userId'),
+    }))
 
     const [sent, setSent] = useState(false)
     const [code, setCode] = useState(['', '', '', '', '', ''])
@@ -24,6 +27,12 @@ export default function VerificationForm() {
     const [checking, setChecking] = useState(false)
     const inputsRef = useRef<(HTMLInputElement | null)[]>([])
     const verifyStartedRef = useRef(false)
+
+    useEffect(() => {
+        if(searchParams.has('token') || searchParams.has('userId')) {
+            navigate(pathname, { replace: true })
+        }
+    }, [searchParams, pathname, navigate])
 
     // Auto verify by link
     useEffect(() => {
