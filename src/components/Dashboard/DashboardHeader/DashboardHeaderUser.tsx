@@ -39,7 +39,7 @@ export default function DashboardHeaderUser() {
                 </div>
             }
             items={[
-                { label: 'Account settings', to: '/dashboard/profile', icon: <UserCog size={18} /> },
+                { label: 'Account settings', to: '/dashboard/profile/general', icon: <UserCog size={18} /> },
                 { label: 'Sign out', onClick: handleLogout, icon: <LogOut size={18} />, divider: true, danger: true },
             ]}
         />

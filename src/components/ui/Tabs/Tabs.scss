@@ -1,0 +1,57 @@
+.tabs {
+    overflow-x: auto;
+    border-bottom: 1px solid var(--color-border);
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    ul {
+        display: flex;
+        gap: 24px;
+        padding: 0;
+        list-style-type: none;
+        li {
+            flex-shrink: 0;
+            a {
+                position: relative;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 12px 0;
+                color: var(--color-text-secondary);
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 20px;
+                text-decoration: none;
+                white-space: nowrap;
+                transition: color 0.2s;
+                span {
+                    color: inherit;
+                    font-size: inherit;
+                    font-weight: inherit;
+                    line-height: inherit;
+                }
+                &::after {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    bottom: -1px;
+                    height: 2px;
+                    border-radius: 2px;
+                    background: transparent;
+                    transition: background-color 0.2s;
+                }
+                &:hover {
+                    color: var(--color-text);
+                }
+                &.active {
+                    color: var(--color-main-2);
+                    &::after {
+                        background: var(--color-main-2);
+                    }
+                }
+            }
+        }
+    }
+}

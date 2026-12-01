@@ -9,7 +9,10 @@ import './DashboardHeader.scss';
 const pageTitles: Record<string, string> = {
     '/dashboard': 'Overview',
     '/dashboard/profile': 'Profile',
-    '/dashboard/password': 'Change Password',
+    '/dashboard/profile/general': 'Profile',
+    '/dashboard/profile/security': 'Profile',
+    '/dashboard/profile/notifications': 'Profile',
+    '/dashboard/profile/billing': 'Profile',
 };
 
 interface DashboardHeaderProps {

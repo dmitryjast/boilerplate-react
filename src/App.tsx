@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import AuthRoute from "./components/Routing/AuthRoute";
 
 import PublicLayout from "./components/Layouts/PublicLayout/PublicLayout";
@@ -20,7 +20,10 @@ import Policy from "./pages/PolicyPages/Policy";
 
 import Overview from "./pages/Dashboard/Overview/Overview";
 import Profile from "./pages/Dashboard/Profile/Profile";
-import ChangePassword from "./pages/Dashboard/ChangePassword/ChangePassword";
+import General from "./pages/Dashboard/Profile/General/General";
+import Security from "./pages/Dashboard/Profile/Security/Security";
+import Notifications from "./pages/Dashboard/Profile/Notifications/Notifications";
+import Billing from "./pages/Dashboard/Profile/Billing/Billing";
 import DashboardNotFound from "./pages/Dashboard/NotFound/DashboardNotFound";
 
 import Elements from "./pages/ElementsPage/Elements";
@@ -73,8 +76,13 @@ function App() {
         <Route element={<AuthRoute requireAuth />}>
           <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<Overview />} />
-            <Route path="profile" element={<Profile />} />
-            <Route path="password" element={<ChangePassword />} />
+            <Route path="profile" element={<Profile />}>
+              <Route index element={<Navigate to="general" replace />} />
+              <Route path="general" element={<General />} />
+              <Route path="security" element={<Security />} />
+              <Route path="notifications" element={<Notifications />} />
+              <Route path="billing" element={<Billing />} />
+            </Route>
             <Route path="*" element={<DashboardNotFound />} />
           </Route>
         </Route>

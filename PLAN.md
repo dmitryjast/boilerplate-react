@@ -3,13 +3,13 @@
 Living document: current work, TODO, open questions, session log.
 **Update at the end of every session** (and when switching tasks). Project architecture lives in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-01_
 
 ---
 
 ## In progress
 
-- Dashboard markup (P3): layout, floating sidebar (sections, badges, user block, mobile panel) and header (title, burger, clock, user menu) done; next — Profile page (change password placement open).
+- Dashboard Profile section (P3), step by step (user's plan): 1) empty tab pages + routes ✅; 2) `components/ui/Tabs` (route-based `NavLink` tabs) in `Profile.tsx` ✅; 3) tab contents one by one as separate components (General, Security, Notifications, Billing) — check backend endpoints for each first.
 
 ## TODO (by priority)
 
@@ -216,6 +216,12 @@ _Last updated: 2026-11-27_
 - Layouts (React Router layout routes, like `AuthRoute`): new `components/Layouts/PublicLayout` (`Header` + `<Outlet />` + `Footer` + `ScrollToTop`) wraps all public, guest-only, `/verify-email`, policy, `/elements` and 404 routes. Dashboard: `AuthRoute requireAuth` → `/dashboard` with `DashboardLayout` (`DashboardSidebar` + `.dashboard-main` with `DashboardHeader` + `<Outlet />`), nested `index` → `Overview`, `profile` → `Profile`, `password` → `ChangePassword` (stubs). `BannerStack` (verification + cookies) stays global in `App.tsx`. Browser (temp server 5179, logged in): public pages have header/footer/ScrollToTop, dashboard pages don't; `/dashboard/unknown` → public 404.
 - Decided for later (dashboard markup): verification reminder becomes a full-width strip inside `DashboardLayout` above the content and is removed from the public site; cookie banner stays global in `BannerStack`.
 - React Query: keep the dependency, decide when building dashboard data.
+
+### 2026-12-01
+- Profile structure agreed: tabs are nested routes (deep links, back button, own `<title>` and form per tab); everything inside a tab (tabs UI, forms) — separate components. Wrapper page stays `Profile` (user's choice instead of "Settings"). Tabs: General, Security (change password), Notifications, Billing.
+- Step 1: `pages/Dashboard/Profile/Profile.tsx` is now the wrapper (`.section-profile` + `<Outlet />`); new empty tab pages `Profile/General`, `Profile/Notifications`, `Profile/Billing`; `ChangePassword` moved (`git mv`) to `Profile/Security/Security.tsx` (+ `.scss`). Each tab renders `<title>{Tab} | Profile | SITE_NAME</title>` + empty `.section-profile-<tab>`. Routes: `profile` → index `<Navigate to="general" replace />`, `general`, `security`, `notifications`, `billing`; `/dashboard/password` removed. `pageTitles`: all profile paths → "Profile". User menu "Account settings" → `/dashboard/profile/general`. Sidebar Profile link unchanged (`/dashboard/profile`, `end: false` keeps it active on every tab).
+- Browser: `/dashboard/profile` redirects to General; every tab shows its `<title>`, header "Profile", sidebar Profile active; `/dashboard/profile/xyz` and old `/dashboard/password` → dashboard 404.
+- Step 2: new `components/ui/Tabs` (`items: { label, to, icon?, end? }[]`, `className`): `nav.tabs` with `NavLink`s — underline style (14px/500 secondary, active indigo text + 2px indigo bar over the 1px bottom border), horizontal scroll without scrollbar when tabs don't fit; on route change the active tab is centered by changing the tabs' own `scrollLeft` (page doesn't scroll). `Profile.tsx`: `tabs` const (General `UserRound`, Security `ShieldCheck`, Notifications `Bell`, Billing `CreditCard`, absolute paths) → `<Tabs />` + `<Outlet />`, gap 24px → 12px ≤1024px. Browser: active tab highlighted, click → URL + `<title>` change, browser Back returns to the previous tab; 390px — tabs scroll, Billing scrolled into view, page not scrolled, no page overflow.
 
 ### 2026-11-27
 - Dashboard markup started with `DashboardLayout`: `<Outlet />` wrapped in `main.dashboard-content`; `DashboardLayout.scss` — flex row, `min-height: 100vh`, `background-2`; sidebar 260px, white, right border, `sticky` full height, hidden ≤1024px (mobile panel later); `.dashboard-main` `flex: 1; min-width: 0`, column; content padding 32px → 20px ≤767px. Sidebar / header still empty. Browser (temp server 5179, logged in): 1920px sidebar 260px + main 1660px; 390px (iframe) sidebar hidden, padding 20px, no horizontal overflow. `Overview` still has the public `HeroPage` + breadcrumbs + Logout — to be replaced when header is done.
