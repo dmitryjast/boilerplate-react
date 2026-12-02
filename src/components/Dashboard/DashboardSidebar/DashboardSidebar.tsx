@@ -1,6 +1,8 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, User, X, type LucideIcon } from 'lucide-react'
+import { LayoutDashboard, Settings, User, Users, X, type LucideIcon } from 'lucide-react'
 import type { MouseEvent } from 'react';
+import { useAuth } from '../../../context/AuthContext';
+import type { Permission } from '../../../api/auth/auth.types';
 
 import Logo from '../../Header/Logo';
 import DashboardSidebarUser from './DashboardSidebarUser';
@@ -13,6 +15,7 @@ interface NavItem {
     icon: LucideIcon;
     end?: boolean;
     badge?: number;
+    permission?: Permission;
 }
 
 interface NavSection {
@@ -28,6 +31,13 @@ const navSections: NavSection[] = [
         ],
     },
     {
+        title: 'Management',
+        items: [
+            { label: 'Users', link: '/dashboard/users', icon: Users, permission: 'users.read' },
+            { label: 'Settings', link: '/dashboard/settings', icon: Settings, permission: 'settings.manage' },
+        ],
+    },
+    {
         title: 'Account',
         items: [
             { label: 'Profile', link: '/dashboard/profile', icon: User },
@@ -40,6 +50,12 @@ interface DashboardSidebarProps {
 }
 
 export default function DashboardSidebar({ onClose }: DashboardSidebarProps) {
+
+    const { can } = useAuth()
+
+    const visibleSections = navSections
+        .map((section) => ({ ...section, items: section.items.filter((item) => !item.permission || can(item.permission)) }))
+        .filter((section) => section.items.length > 0)
 
     const handleNavClick = (e: MouseEvent) => {
         if((e.target as HTMLElement).closest('a')) onClose()
@@ -59,7 +75,7 @@ export default function DashboardSidebar({ onClose }: DashboardSidebarProps) {
                 </button>
             </div>
             <nav className='dashboard-sidebar-nav' onClick={handleNavClick}>
-                {navSections.map((section, index) => (
+                {visibleSections.map((section, index) => (
                     <div className='nav-section' key={section.title ?? index}>
                         {section.title && (
                             <span className='nav-section-title'>{section.title}</span>

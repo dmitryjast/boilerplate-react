@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import AuthRoute from "./components/Routing/AuthRoute";
+import PermissionRoute from "./components/Routing/PermissionRoute";
 
 import PublicLayout from "./components/Layouts/PublicLayout/PublicLayout";
 import DashboardLayout from "./components/Dashboard/DashboardLayout/DashboardLayout";
@@ -26,6 +27,9 @@ import General from "./pages/Dashboard/Profile/General/General";
 import Security from "./pages/Dashboard/Profile/Security/Security";
 import Notifications from "./pages/Dashboard/Profile/Notifications/Notifications";
 import DashboardNotFound from "./pages/Dashboard/NotFound/DashboardNotFound";
+import Users from "./pages/Dashboard/Users/Users";
+import UserEdit from "./pages/Dashboard/Users/UserEdit/UserEdit";
+import Settings from "./pages/Dashboard/Settings/Settings";
 
 import Unsubscribe from "./pages/UnsubscribePage/Unsubscribe";
 import Elements from "./pages/ElementsPage/Elements";
@@ -84,6 +88,13 @@ function App() {
               <Route path="general" element={<General />} />
               <Route path="security" element={<Security />} />
               <Route path="notifications" element={<Notifications />} />
+            </Route>
+            <Route element={<PermissionRoute permission="users.read" fallback={<DashboardNotFound />} />}>
+              <Route path="users" element={<Users />} />
+              <Route path="users/:id" element={<UserEdit />} />
+            </Route>
+            <Route element={<PermissionRoute permission="settings.manage" fallback={<DashboardNotFound />} />}>
+              <Route path="settings" element={<Settings />} />
             </Route>
             <Route path="*" element={<DashboardNotFound />} />
           </Route>

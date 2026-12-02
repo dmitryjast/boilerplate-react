@@ -12,6 +12,7 @@ import Button from '../../components/ui/Button/Button'
 import Accordion from '../../components/ui/Accordion/Accordion'
 import Slider from '../../components/ui/Slider/Slider'
 import Modal from '../../components/ui/Modal/Modal'
+import Skeleton from '../../components/ui/Skeleton/Skeleton'
 import { useToast } from '../../context/ToastContext'
 
 import { demoAccordionData } from '../../data/accordionData'
@@ -253,6 +254,20 @@ export default function Elements() {
                             <Button type='button' onClick={() => toast('Profile saved')}>Success toast</Button>
                             <Button type='button' variant='secondary' onClick={() => toast('Too many attempts. Please try again later.', 'error')}>Error toast</Button>
                             <Button type='button' variant='secondary' onClick={() => toast('A new version is available.', 'info')}>Info toast</Button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section className='section-skeleton pt-120'>
+                <div className='container'>
+                    <div className='section-inner'>
+                        <h3>Skeleton:</h3>
+                        <div className='skeleton-demo'>
+                            <Skeleton width={48} height={48} radius='50%' />
+                            <div className='skeleton-demo-lines'>
+                                <Skeleton width='40%' height={16} />
+                                <Skeleton width='70%' height={12} />
+                            </div>
                         </div>
                     </div>
                 </div>

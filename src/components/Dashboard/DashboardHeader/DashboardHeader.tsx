@@ -1,5 +1,8 @@
-import { useLocation } from 'react-router-dom';
+import { matchPath, useLocation } from 'react-router-dom';
 import { Menu } from 'lucide-react'
+
+import { useAuth } from '../../../context/AuthContext';
+import type { Permission } from '../../../api/auth/auth.types';
 
 import Clock from '../../ui/Clock/Clock';
 import DashboardHeaderUser from './DashboardHeaderUser';
@@ -12,6 +15,15 @@ const pageTitles: Record<string, string> = {
     '/dashboard/profile/general': 'Profile',
     '/dashboard/profile/security': 'Profile',
     '/dashboard/profile/notifications': 'Profile',
+    '/dashboard/users': 'Users',
+    '/dashboard/users/:id': 'Users',
+    '/dashboard/settings': 'Settings',
+};
+
+const pagePermissions: Record<string, Permission> = {
+    '/dashboard/users': 'users.read',
+    '/dashboard/users/:id': 'users.read',
+    '/dashboard/settings': 'settings.manage',
 };
 
 interface DashboardHeaderProps {
@@ -23,7 +35,12 @@ export default function DashboardHeader({ isMenuOpen, onMenuClick }: DashboardHe
 
     const { pathname } = useLocation()
 
-    const title = pageTitles[pathname.replace(/\/+$/, '') || '/'] ?? 'Page Not Found';
+    const { can } = useAuth()
+
+    const path = pathname.replace(/\/+$/, '') || '/'
+    const pattern = Object.keys(pageTitles).find((key) => matchPath(key, path))
+    const permission = pattern ? pagePermissions[pattern] : undefined
+    const title = pattern && (!permission || can(permission)) ? pageTitles[pattern] : 'Page Not Found';
 
     return (
         <header className='dashboard-header'>

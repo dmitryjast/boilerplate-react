@@ -1,0 +1,68 @@
+.section-users {
+    .content-block-actions {
+        width: 280px;
+        @media (max-width: 767px) {
+            width: 100%;
+        }
+    }
+    .content-block-body {
+        padding: 16px 0 0;
+        @media (max-width: 767px) {
+            padding: 12px 0 0;
+        }
+    }
+    .users-cell-user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        .user-text {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            .user-name {
+                width: fit-content;
+                color: var(--color-text);
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 20px;
+                text-decoration: none;
+                &:hover {
+                    color: var(--color-main-2);
+                }
+            }
+            .user-email {
+                color: var(--color-text-secondary);
+                font-size: 13px;
+                line-height: 18px;
+            }
+        }
+    }
+    .users-cell-muted {
+        color: var(--color-text-secondary);
+        font-size: 14px;
+        line-height: 20px;
+    }
+    .users-role {
+        text-transform: capitalize;
+    }
+    .users-edit {
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius);
+        color: var(--color-text-secondary);
+        transition: background 0.2s ease, color 0.2s ease;
+        &:hover {
+            background: var(--color-background);
+            color: var(--color-text);
+        }
+        &:focus-visible {
+            outline: none;
+            box-shadow: var(--focus-ring);
+        }
+    }
+}

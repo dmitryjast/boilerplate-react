@@ -1,0 +1,21 @@
+.user-info-form {
+    .user-info-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        max-width: 640px;
+        .fields-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            @media (max-width: 767px) {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+    .content-block-footer {
+        .button {
+            width: fit-content;
+        }
+    }
+}

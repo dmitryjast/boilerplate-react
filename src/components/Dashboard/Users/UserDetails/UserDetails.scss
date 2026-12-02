@@ -1,0 +1,86 @@
+.user-details {
+    .user-details-summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--color-border);
+        .summary-text {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            .summary-name {
+                overflow: hidden;
+                color: var(--color-text);
+                font-size: 15px;
+                font-weight: 600;
+                line-height: 22px;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .summary-email {
+                overflow: hidden;
+                color: var(--color-text-secondary);
+                font-size: 13px;
+                line-height: 18px;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+    }
+    .user-details-list {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        .details-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 44px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--color-border);
+            &:last-child {
+                padding-bottom: 0;
+                border-bottom: none;
+            }
+            dt {
+                color: var(--color-text-secondary);
+                font-size: 14px;
+                line-height: 20px;
+            }
+            dd {
+                min-width: 0;
+                margin: 0;
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 20px;
+                text-align: right;
+            }
+            .details-role {
+                text-transform: capitalize;
+            }
+            .details-id {
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            }
+        }
+    }
+    .user-details-verify {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid var(--color-border);
+        .button {
+            width: 100%;
+            height: 40px;
+            font-size: 14px;
+        }
+        p {
+            color: var(--color-text-secondary);
+            font-size: 13px;
+            line-height: 18px;
+        }
+    }
+}

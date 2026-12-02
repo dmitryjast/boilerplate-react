@@ -1,6 +1,7 @@
 import api from "../axios"
 import type { MeResponse } from '../auth/auth.types'
-import type { UpdateMeRequest, ChangeEmailRequest, ChangeEmailResponse, DeleteMeRequest, NotificationPreferences } from './users.types'
+import type { UpdateMeRequest, ChangeEmailRequest, ChangeEmailResponse, DeleteMeRequest, NotificationPreferences, GetUsersParams, PaginatedResponse, UserListItem, AdminUser } from './users.types'
+import type { UserRole } from '../auth/auth.types'
 
 export const usersApi = {
     updateMe: (data: UpdateMeRequest) =>
@@ -29,4 +30,25 @@ export const usersApi = {
 
     updateNotifications: (data: Partial<NotificationPreferences>) =>
         api.patch<NotificationPreferences>('/users/me/notifications', data),
+
+    getUsers: (params: GetUsersParams) =>
+        api.get<PaginatedResponse<UserListItem>>('/users', { params }),
+
+    getUser: (id: number) =>
+        api.get<AdminUser>(`/users/${id}`),
+
+    updateUser: (id: number, data: UpdateMeRequest) =>
+        api.patch<AdminUser>(`/users/${id}`, data),
+
+    changeUserRole: (id: number, role: UserRole) =>
+        api.patch<AdminUser>(`/users/${id}/role`, { role }),
+
+    verifyUser: (id: number) =>
+        api.post<AdminUser>(`/users/${id}/verify`),
+
+    unverifyUser: (id: number) =>
+        api.delete<AdminUser>(`/users/${id}/verify`),
+
+    deleteUser: (id: number) =>
+        api.delete(`/users/${id}`),
 }

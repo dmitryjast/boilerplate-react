@@ -1,0 +1,18 @@
+.user-role-form {
+    .user-role-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-width: 640px;
+        .user-role-note {
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            line-height: 20px;
+        }
+    }
+    .content-block-footer {
+        .button {
+            width: fit-content;
+        }
+    }
+}

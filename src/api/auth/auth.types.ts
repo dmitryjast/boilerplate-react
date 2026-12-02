@@ -53,6 +53,7 @@ export type Permission =
     | 'users.role'
     | 'users.delete'
     | 'users.support'
+    | 'settings.manage'
 
 // Responses
 

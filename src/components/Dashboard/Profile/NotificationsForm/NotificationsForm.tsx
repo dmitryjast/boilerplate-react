@@ -8,6 +8,7 @@ import type { NotificationPreferences } from '../../../../api/users/users.types'
 import ContentBlock from '../../../ui/ContentBlock/ContentBlock';
 import Switch from '../../../ui/Switch/Switch';
 import Button from '../../../ui/Button/Button';
+import Skeleton from '../../../ui/Skeleton/Skeleton';
 
 import { NOTIFICATION_CATEGORIES } from '../../../../data/constants';
 
@@ -78,11 +79,15 @@ export default function NotificationsForm() {
                                 <label htmlFor={`notify-${category.key}`} className='notification-title'>{category.label}</label>
                                 <p>{category.description}</p>
                             </div>
-                            <Switch
-                                id={`notify-${category.key}`}
-                                disabled={!preferences}
-                                {...register(category.key)}
-                            />
+                            {!preferences && !loadError ? (
+                                <Skeleton width={40} height={24} radius={999} />
+                            ) : (
+                                <Switch
+                                    id={`notify-${category.key}`}
+                                    disabled={!preferences}
+                                    {...register(category.key)}
+                                />
+                            )}
                         </li>
                     ))}
                 </ul>
