@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { isAxiosError } from 'axios'
 import { authApi } from '../../../api/auth/auth.api'
+import { useAuth } from '../../../context/AuthContext'
 import { resetPasswordSchema, type ResetPasswordFormData } from '../../../schemas/reset-password.schema'
 
 import HeroPage from '../../../components/Hero/HeroPage'
@@ -19,6 +20,7 @@ export default function ResetPassword() {
 
     const title = 'Reset Password'
     const navigate = useNavigate()
+    const { user, logout } = useAuth()
     const { pathname } = useLocation()
     const [searchParams] = useSearchParams()
     const [success, setSuccess] = useState(false)
@@ -50,6 +52,7 @@ export default function ResetPassword() {
                 token,
                 newPassword: data.password,
             })
+            if(user) await logout()
             setSuccess(true)
             setTimeout(() => navigate('/login'), 3000)
         } catch (error) {

@@ -25,7 +25,6 @@ import Profile from "./pages/Dashboard/Profile/Profile";
 import General from "./pages/Dashboard/Profile/General/General";
 import Security from "./pages/Dashboard/Profile/Security/Security";
 import Notifications from "./pages/Dashboard/Profile/Notifications/Notifications";
-import Billing from "./pages/Dashboard/Profile/Billing/Billing";
 import DashboardNotFound from "./pages/Dashboard/NotFound/DashboardNotFound";
 
 import Unsubscribe from "./pages/UnsubscribePage/Unsubscribe";
@@ -46,16 +45,12 @@ function App() {
           <Route element={<AuthRoute />}>
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/forgot" element={<Forgot />} />
-            <Route path="/reset-password" element={<ResetPassword />} />
           </Route>
 
-          {/* Protected Routes — redirect to /login if not logged in */}
-          <Route element={<AuthRoute requireAuth />}>
-            <Route path="/verify-email" element={<VerifyEmail />} />
-          </Route>
-
-          {/* Email change links — work logged in or not */}
+          {/* Email links — work logged in or not */}
+          <Route path="/forgot" element={<Forgot />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/verify-email" element={<VerifyEmail />} />
           <Route path="/confirm-email-change" element={<ConfirmEmailChange />} />
           <Route path="/cancel-email-change" element={<CancelEmailChange />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />
@@ -89,7 +84,6 @@ function App() {
               <Route path="general" element={<General />} />
               <Route path="security" element={<Security />} />
               <Route path="notifications" element={<Notifications />} />
-              <Route path="billing" element={<Billing />} />
             </Route>
             <Route path="*" element={<DashboardNotFound />} />
           </Route>

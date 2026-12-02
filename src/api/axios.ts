@@ -48,7 +48,7 @@ api.interceptors.response.use(
                 return api(originalRequest)
             } catch {
                 localStorage.removeItem('accessToken')
-                const protectedRoutes = ['/dashboard', '/verify-email']
+                const protectedRoutes = ['/dashboard']
                 if(protectedRoutes.some((route) => window.location.pathname.startsWith(route))) {
                     window.location.href = '/login'
                 }

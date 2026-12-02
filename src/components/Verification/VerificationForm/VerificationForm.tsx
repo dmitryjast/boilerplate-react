@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { useSearchParams, useNavigate, useLocation } from 'react-router-dom'
+import { useSearchParams, useNavigate, useLocation, Link } from 'react-router-dom'
 import { isAxiosError } from 'axios'
 import { useAuth } from '../../../context/AuthContext'
 import { authApi } from '../../../api/auth/auth.api'
@@ -9,7 +9,7 @@ import './VerificationForm.scss'
 
 export default function VerificationForm() {
 
-    const { user, refreshUser } = useAuth()
+    const { user, isLoading, refreshUser } = useAuth()
     const navigate = useNavigate()
     const { pathname } = useLocation()
     const [searchParams] = useSearchParams()
@@ -48,8 +48,6 @@ export default function VerificationForm() {
                     tokenOrCode: token,
                 })
                 setVerified(true)
-                await refreshUser()
-                setTimeout(() => navigate('/'), 3000)
             } catch (error) {
                 if(isAxiosError(error) && error.response?.status === 429) {
                     setError('Too many attempts. Please try again later.')
@@ -62,7 +60,15 @@ export default function VerificationForm() {
         }
 
         verifyByToken()
-    }, [token, userId, navigate, refreshUser])
+    }, [token, userId])
+
+    // After link verification: update the user if logged in, then redirect
+    useEffect(() => {
+        if(!token || !verified || isLoading) return
+        if(user && !user.verifiedAt) refreshUser()
+        const timeout = setTimeout(() => navigate(user ? '/' : '/login'), 3000)
+        return () => clearTimeout(timeout)
+    }, [token, verified, isLoading, user, refreshUser, navigate])
 
     // Focus first input when form appears
     useEffect(() => {
@@ -165,17 +171,21 @@ export default function VerificationForm() {
                 checking ? (
                     <p>Verifying your email...</p>
                 ) : verified ? (
-                    <p>✅ Email verified successfully! Redirecting in 3 seconds...</p>
+                    <p>✅ Email verified successfully! {user ? 'Redirecting in 3 seconds...' : 'Redirecting to login...'}</p>
                 ) : error ? (
                     <>
                         <p className='code-error'>{error}</p>
-                        <Button onClick={handleSend} disabled={sent}>
-                            {sent ? 'Sent, check your email' : 'Send new verification email'}
-                        </Button>
+                        {isLoading ? null : user ? (
+                            <Button onClick={handleSend} disabled={sent}>
+                                {sent ? 'Sent, check your email' : 'Send new verification email'}
+                            </Button>
+                        ) : (
+                            <p><Link to='/login'>Log in</Link> to request a new verification email.</p>
+                        )}
                     </>
                 ) : null
-            ) : !user ? (
-                <p>Please log in to verify your email.</p>
+            ) : isLoading ? null : !user ? (
+                <p>Please <Link to='/login'>log in</Link> to verify your email.</p>
             ) : user.verifiedAt && !verified ? (
                 <p>✅ Your email is already verified!</p>
             ) : verified ? (

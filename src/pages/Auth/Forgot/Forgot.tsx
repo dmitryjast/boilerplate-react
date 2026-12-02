@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { isAxiosError } from 'axios'
 import { Link } from 'react-router-dom'
 import { authApi } from '../../../api/auth/auth.api'
+import { useAuth } from '../../../context/AuthContext'
 import { forgotSchema, type ForgotFormData } from '../../../schemas/forgot.schema'
 
 import HeroPage from '../../../components/Hero/HeroPage'
@@ -18,11 +19,13 @@ import './Forgot.scss'
 export default function Forgot() {
 
     const title = 'Forgot Password'
+    const { user } = useAuth()
     const [sent, setSent] = useState(false)
     const [serverError, setServerError] = useState<string | null>(null)
 
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<ForgotFormData>({
-        resolver: zodResolver(forgotSchema)
+        resolver: zodResolver(forgotSchema),
+        values: user ? { email: user.email } : undefined,
     })
 
     const onSubmit = async (data: ForgotFormData) => {
@@ -69,7 +72,9 @@ export default function Forgot() {
                                 </Button>
                             </form>
                         )}
-                        <p className='auth-switch'>Remember your password? <Link to='/login'>Sign in</Link></p>
+                        {!user && (
+                            <p className='auth-switch'>Remember your password? <Link to='/login'>Sign in</Link></p>
+                        )}
                     </div>
                 </div>
             </section>

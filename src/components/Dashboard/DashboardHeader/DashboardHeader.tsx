@@ -12,7 +12,6 @@ const pageTitles: Record<string, string> = {
     '/dashboard/profile/general': 'Profile',
     '/dashboard/profile/security': 'Profile',
     '/dashboard/profile/notifications': 'Profile',
-    '/dashboard/profile/billing': 'Profile',
 };
 
 interface DashboardHeaderProps {
