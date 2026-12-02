@@ -1,11 +1,12 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react'
 import { authApi } from '../api/auth/auth.api'
-import type { MeResponse } from '../api/auth/auth.types'
+import type { MeResponse, Permission } from '../api/auth/auth.types'
 
 interface AuthContextType {
     user: MeResponse | null
     accessToken: string | null
     isLoading: boolean
+    can: (permission: Permission) => boolean
     refreshUser: () => Promise<void>
     login: (token: string) => Promise<void>
     logout: () => void
@@ -18,6 +19,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<MeResponse | null>(null)
     const [accessToken, setAccessToken] = useState<string | null>(null)
     const [isLoading, setIsLoading] = useState(true)
+    const can = (permission: Permission) => !!user?.permissions?.includes(permission)
+
     const refreshUser = async () => {
         try {
             const response = await authApi.me()
@@ -68,7 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     return (
-        <AuthContext.Provider value={{ user, accessToken, isLoading, refreshUser, login, logout }}>
+        <AuthContext.Provider value={{ user, accessToken, isLoading, can, refreshUser, login, logout }}>
             {children}
         </AuthContext.Provider>
     )

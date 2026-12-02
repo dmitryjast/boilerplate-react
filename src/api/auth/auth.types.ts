@@ -43,6 +43,17 @@ export interface ChangePasswordRequest {
     logoutOtherDevices: boolean
 }
 
+// Roles and permissions — same lists as the backend (`auth/permissions/permissions.ts`)
+
+export type UserRole = 'admin' | 'moderator' | 'user'
+
+export type Permission =
+    | 'users.read'
+    | 'users.update'
+    | 'users.role'
+    | 'users.delete'
+    | 'users.support'
+
 // Responses
 
 export interface AuthResponse {
@@ -53,7 +64,8 @@ export interface MeResponse {
     id: number
     name: string
     email: string
-    userRole: string
+    userRole: UserRole
+    permissions: Permission[]
     firstName: string | null
     lastName: string | null
     userPicture: string | null

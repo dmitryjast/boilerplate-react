@@ -77,6 +77,19 @@ _Last updated: 2026-12-01_
 - [ ] Pricing plans from the backend once billing exists (prices must match what billing charges)
 - [ ] Legal pages content — load dynamically from the backend once it has the endpoint (title + content per page instead of the `title` prop in `App.tsx`)
 - [ ] Decide on React Query: add `QueryClientProvider` or drop the dependency
+- [x] Roles and permissions (agreed 2026-12-02): platform roles `admin` (everything) / `moderator` (view users, support actions, can't touch admins or roles) / `user`; `editor` and `manager` removed. Backend: one `ROLE_PERMISSIONS` map, endpoints guarded by permission (`@Permissions('users.read')`), role read fresh (not only from the JWT), `permissions: string[]` in `/auth/me`; can't change own role, last admin can't be demoted / deleted. Backend done (`@RequirePermissions(...)` includes `JwtGuard`, 401 / 403 "You don't have permission to do this."; user loaded from the DB on every request — access token holds only `{ userId, type }`, so role changes and deletions apply at once; `UsersService.changeRole` with own-role / last-admin rules, endpoint comes with the Users page; `DELETE /users/me` still 403 for any admin). Frontend: `UserRole` / `Permission` types in `auth.types.ts` (same lists as backend `permissions.ts`), `MeResponse.permissions`, `can(permission)` in `useAuth()`. Checked: `/auth/me` for admin returns all five permissions
+- [ ] Users admin page (next): sidebar item + permission-based route guard (`users.read`), then the page step by step
+- [ ] Workspaces / teams (later, big task; do together with Billing — subscription belongs to the workspace): tables `workspaces` (id, name, ownerId) + `memberships` (workspaceId, userId, role `owner` | `member`, `permissions: string[]`, status `invited` | `active`, invitedBy); employees keep the global role `user`; owner ticks permissions per member from a permissions catalog constant (key + label); invite by email link; owner always has every permission. Create the `workspaces` table from the start even if each customer has one company
+- [ ] Manual test of the Profile pages (needs a separate test account with a real mailbox; admin test account can't be deleted). Not checked yet:
+  - General: full email change — "Send confirmation" → email → `/confirm-email-change` (with / without "log out other devices", logged in / out, other device) → new email + `verifiedAt` updated; Resend / Cancel in the pending notice; "It wasn't me" link → `/cancel-email-change` → logout + reset link; taken email (409), wrong password
+  - General: picture — wrong type, file > 2 MB (client check and backend 413), Change photo via the pencil menu, avatar in sidebar / header updates
+  - General: delete account (non-admin) — wrong password, "DELETE" check, success → Home + toast, can't log in after
+  - Security: change password success with and without "Log out of all other devices" (second browser gets logged out / stays), password-changed email → "Reset Password" link while logged in → `/forgot` (email prefilled) → `/reset-password` → logged out → `/login`
+  - Security: "Sign out of all other devices" — second browser logged out, this one stays
+  - Notifications: real unsubscribe link from an email → `/unsubscribe` → preference off in the tab
+  - Verify email: link opened logged out (other browser) → verified → `/login`; expired link logged out / in; code method
+  - Toasts: 429 (rate limit) and network error show error toasts; several toasts at once on mobile
+  - Layout: all tabs at 390 / 1024 / 1360 / 1600 (two columns, aside below ≤1360), keyboard: tabs, avatar / pencil menu, Esc closes the menu
 - [ ] Tests (Vitest + Testing Library) — at least the auth flow
 
 ## Open questions
