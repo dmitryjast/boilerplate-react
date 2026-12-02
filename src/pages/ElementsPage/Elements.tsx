@@ -12,6 +12,7 @@ import Button from '../../components/ui/Button/Button'
 import Accordion from '../../components/ui/Accordion/Accordion'
 import Slider from '../../components/ui/Slider/Slider'
 import Modal from '../../components/ui/Modal/Modal'
+import { useToast } from '../../context/ToastContext'
 
 import { demoAccordionData } from '../../data/accordionData'
 import { COUNTRIES, SITE_NAME } from '../../data/constants'
@@ -25,6 +26,7 @@ export default function Elements() {
     const title = 'UI Elements';
 
     const [isModalOpen, setIsModalOpen] = useState(false)
+    const toast = useToast()
 
     return(
         <>
@@ -240,6 +242,18 @@ export default function Elements() {
                             autoplayTiming={3000}
                             pagination={true}
                         />
+                    </div>
+                </div>
+            </section>
+            <section className='section-toasts pt-120'>
+                <div className='container'>
+                    <div className='section-inner'>
+                        <h3>Toasts:</h3>
+                        <div className='buttons-wrapper'>
+                            <Button type='button' onClick={() => toast('Profile saved')}>Success toast</Button>
+                            <Button type='button' variant='secondary' onClick={() => toast('Too many attempts. Please try again later.', 'error')}>Error toast</Button>
+                            <Button type='button' variant='secondary' onClick={() => toast('A new version is available.', 'info')}>Info toast</Button>
+                        </div>
                     </div>
                 </div>
             </section>

@@ -52,8 +52,14 @@
         flex-direction: column;
         gap: 16px;
         max-width: 640px;
-        .email-status {
-            margin-top: 8px;
+        .email-field {
+            position: relative;
+            .email-status {
+                position: absolute;
+                top: -2px;
+                right: 0;
+                display: flex;
+            }
         }
         .email-hint {
             color: var(--color-text-secondary);
@@ -62,14 +68,6 @@
         }
     }
     .content-block-footer {
-        .form-message {
-            margin-right: auto;
-            font-size: 14px;
-            line-height: 20px;
-            &.error {
-                color: var(--color-error);
-            }
-        }
         .button {
             width: fit-content;
         }

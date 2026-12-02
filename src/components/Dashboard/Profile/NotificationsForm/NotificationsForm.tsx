@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { isAxiosError } from 'axios';
 import { usersApi } from '../../../../api/users/users.api';
+import { useToast } from '../../../../context/ToastContext';
 import type { NotificationPreferences } from '../../../../api/users/users.types';
 
 import ContentBlock from '../../../ui/ContentBlock/ContentBlock';
@@ -16,8 +17,7 @@ export default function NotificationsForm() {
 
     const [preferences, setPreferences] = useState<NotificationPreferences | null>(null)
     const [loadError, setLoadError] = useState(false)
-    const [saved, setSaved] = useState(false)
-    const [serverError, setServerError] = useState<string | null>(null)
+    const toast = useToast()
 
     const { register, handleSubmit, formState: { isDirty, isSubmitting } } = useForm<NotificationPreferences>({
         values: preferences ?? undefined,
@@ -40,17 +40,15 @@ export default function NotificationsForm() {
     }, [])
 
     const onSubmit = async (data: NotificationPreferences) => {
-        setSaved(false)
-        setServerError(null)
         try {
             const response = await usersApi.updateNotifications(data)
             setPreferences(response.data)
-            setSaved(true)
+            toast('Notification preferences saved')
         } catch (error) {
             if(isAxiosError(error) && error.response?.status === 429) {
-                setServerError('Too many attempts. Please try again later.')
+                toast('Too many attempts. Please try again later.', 'error')
             } else {
-                setServerError('Something went wrong. Please try again.')
+                toast('Something went wrong. Please try again.', 'error')
             }
         }
     }
@@ -61,13 +59,9 @@ export default function NotificationsForm() {
                 title='Email notifications'
                 description='Choose which emails you want to receive.'
                 footer={
-                    <>
-                        {serverError && <p className='form-message error'>{serverError}</p>}
-                        {saved && !isDirty && !serverError && <p className='form-message success'>Saved</p>}
-                        <Button type='submit' disabled={!preferences || !isDirty || isSubmitting}>
-                            {isSubmitting ? 'Saving...' : 'Save changes'}
-                        </Button>
-                    </>
+                    <Button type='submit' disabled={!preferences || !isDirty || isSubmitting}>
+                        {isSubmitting ? 'Saving...' : 'Save changes'}
+                    </Button>
                 }
             >
                 <ul className='notifications-list'>

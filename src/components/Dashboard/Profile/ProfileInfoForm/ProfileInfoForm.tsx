@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useMemo } from 'react';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { isAxiosError } from 'axios';
 import { useAuth } from '../../../../context/AuthContext';
+import { useToast } from '../../../../context/ToastContext';
 import { usersApi } from '../../../../api/users/users.api';
 import { profileSchema, type ProfileFormData } from '../../../../schemas/profile.schema';
 
@@ -16,8 +17,7 @@ import './ProfileInfoForm.scss';
 export default function ProfileInfoForm() {
 
     const { user, refreshUser } = useAuth()
-    const [saved, setSaved] = useState(false)
-    const [serverError, setServerError] = useState<string | null>(null)
+    const toast = useToast()
 
     const values = useMemo(() => ({
         name: user?.name ?? '',
@@ -25,25 +25,26 @@ export default function ProfileInfoForm() {
         lastName: user?.lastName ?? '',
     }), [user])
 
-    const { register, handleSubmit, formState: { errors, isSubmitting, isDirty } } = useForm<ProfileFormData>({
+    const { register, control, handleSubmit, setError, formState: { errors, isSubmitting, isDirty } } = useForm<ProfileFormData>({
         resolver: zodResolver(profileSchema),
         values,
     })
 
+    const [name, firstName, lastName] = useWatch({ control, name: ['name', 'firstName', 'lastName'] })
+    const displayName = [firstName, lastName].map((part) => part?.trim()).filter(Boolean).join(' ') || name
+
     const onSubmit = async (data: ProfileFormData) => {
-        setSaved(false)
-        setServerError(null)
         try {
             await usersApi.updateMe(data)
             await refreshUser()
-            setSaved(true)
+            toast('Profile saved')
         } catch (error) {
             if(isAxiosError(error) && error.response?.status === 409) {
-                setServerError('This username is already taken.')
+                setError('name', { message: 'This username is already taken.' })
             } else if(isAxiosError(error) && error.response?.status === 429) {
-                setServerError('Too many attempts. Please try again later.')
+                toast('Too many attempts. Please try again later.', 'error')
             } else {
-                setServerError('Something went wrong. Please try again.')
+                toast('Something went wrong. Please try again.', 'error')
             }
         }
     }
@@ -54,16 +55,12 @@ export default function ProfileInfoForm() {
                 title='Personal information'
                 description='Update your username and name.'
                 footer={
-                    <>
-                        {serverError && <p className='form-message error'>{serverError}</p>}
-                        {saved && !isDirty && !serverError && <p className='form-message success'>Saved</p>}
-                        <Button type='submit' disabled={!isDirty || isSubmitting}>
-                            {isSubmitting ? 'Saving...' : 'Save changes'}
-                        </Button>
-                    </>
+                    <Button type='submit' disabled={!isDirty || isSubmitting}>
+                        {isSubmitting ? 'Saving...' : 'Save changes'}
+                    </Button>
                 }
             >
-                <ProfilePicture />
+                <ProfilePicture displayName={displayName} />
                 <div className='profile-info-fields'>
                     <Input
                         id='profile-name'

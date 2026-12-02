@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { isAxiosError } from 'axios';
 import { authApi } from '../../../../api/auth/auth.api';
 import { useAuth } from '../../../../context/AuthContext';
+import { useToast } from '../../../../context/ToastContext';
 import { changePasswordSchema, type ChangePasswordFormData } from '../../../../schemas/changePassword.schema';
 
 import ContentBlock from '../../../ui/ContentBlock/ContentBlock';
@@ -23,8 +23,7 @@ const defaultValues: ChangePasswordFormData = {
 export default function ChangePasswordForm() {
 
     const { refreshUser } = useAuth()
-    const [saved, setSaved] = useState(false)
-    const [serverError, setServerError] = useState<string | null>(null)
+    const toast = useToast()
 
     const { register, control, handleSubmit, reset, setError, formState: { errors, isSubmitting } } = useForm<ChangePasswordFormData>({
         resolver: zodResolver(changePasswordSchema),
@@ -35,8 +34,6 @@ export default function ChangePasswordForm() {
     const isFilled = !!currentPassword && !!newPassword && !!confirmPassword
 
     const onSubmit = async (data: ChangePasswordFormData) => {
-        setSaved(false)
-        setServerError(null)
         try {
             await authApi.changePassword({
                 currentPassword: data.currentPassword,
@@ -44,7 +41,7 @@ export default function ChangePasswordForm() {
                 logoutOtherDevices: data.logoutOtherDevices,
             })
             reset(defaultValues)
-            setSaved(true)
+            toast('Password updated')
             await refreshUser()
         } catch (error) {
             const status = isAxiosError(error) ? error.response?.status : undefined
@@ -55,9 +52,9 @@ export default function ChangePasswordForm() {
             } else if(status === 400 && typeof message === 'string') {
                 setError('newPassword', { message })
             } else if(status === 429) {
-                setServerError('Too many attempts. Please try again later.')
+                toast('Too many attempts. Please try again later.', 'error')
             } else {
-                setServerError('Something went wrong. Please try again.')
+                toast('Something went wrong. Please try again.', 'error')
             }
         }
     }
@@ -68,13 +65,9 @@ export default function ChangePasswordForm() {
                 title='Change password'
                 description='Use at least 8 characters. You will stay signed in on this device.'
                 footer={
-                    <>
-                        {serverError && <p className='form-message error'>{serverError}</p>}
-                        {saved && !isFilled && !serverError && <p className='form-message success'>Password updated</p>}
-                        <Button type='submit' disabled={!isFilled || isSubmitting}>
-                            {isSubmitting ? 'Updating...' : 'Update password'}
-                        </Button>
-                    </>
+                    <Button type='submit' disabled={!isFilled || isSubmitting}>
+                        {isSubmitting ? 'Updating...' : 'Update password'}
+                    </Button>
                 }
             >
                 <div className='change-password-fields'>

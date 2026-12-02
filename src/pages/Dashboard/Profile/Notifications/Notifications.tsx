@@ -1,8 +1,7 @@
+import DashboardContentColumns from '../../../../components/Dashboard/DashboardContentColumns/DashboardContentColumns';
 import NotificationsForm from '../../../../components/Dashboard/Profile/NotificationsForm/NotificationsForm';
 
 import { SITE_NAME } from '../../../../data/constants';
-
-import './Notifications.scss';
 
 export default function Notifications() {
 
@@ -11,9 +10,11 @@ export default function Notifications() {
     return (
         <>
             <title>{`${title} | Profile | ${SITE_NAME}`}</title>
-            <div className='section-profile-notifications'>
-                <NotificationsForm />
-            </div>
+            <DashboardContentColumns className='section-profile-notifications'>
+                <DashboardContentColumns.Main>
+                    <NotificationsForm />
+                </DashboardContentColumns.Main>
+            </DashboardContentColumns>
         </>
     )
 }

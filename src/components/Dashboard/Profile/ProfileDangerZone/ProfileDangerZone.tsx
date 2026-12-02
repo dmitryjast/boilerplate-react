@@ -4,6 +4,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { isAxiosError } from 'axios';
 import { useAuth } from '../../../../context/AuthContext';
+import { useToast } from '../../../../context/ToastContext';
 import { usersApi } from '../../../../api/users/users.api';
 import { deleteAccountSchema, type DeleteAccountFormData } from '../../../../schemas/deleteAccount.schema';
 
@@ -17,7 +18,7 @@ export default function ProfileDangerZone() {
     const { user, logout } = useAuth()
     const navigate = useNavigate()
     const [isOpen, setIsOpen] = useState(false)
-    const [serverError, setServerError] = useState<string | null>(null)
+    const toast = useToast()
 
     const isAdmin = user?.userRole === 'admin'
 
@@ -31,27 +32,26 @@ export default function ProfileDangerZone() {
 
     const handleClose = () => {
         setIsOpen(false)
-        setServerError(null)
         reset()
     }
 
     const onSubmit = async (data: DeleteAccountFormData) => {
-        setServerError(null)
         try {
             await usersApi.deleteMe({ currentPassword: data.currentPassword })
             navigate('/', { replace: true })
             logout()
+            toast('Your account has been deleted')
         } catch (error) {
             const status = isAxiosError(error) ? error.response?.status : undefined
 
             if(status === 400) {
                 setError('currentPassword', { message: 'Current password is incorrect.' })
             } else if(status === 403) {
-                setServerError("Admin accounts can't be deleted.")
+                toast("Admin accounts can't be deleted.", 'error')
             } else if(status === 429) {
-                setServerError('Too many attempts. Please try again later.')
+                toast('Too many attempts. Please try again later.', 'error')
             } else {
-                setServerError('Something went wrong. Please try again.')
+                toast('Something went wrong. Please try again.', 'error')
             }
         }
     }
@@ -96,7 +96,6 @@ export default function ProfileDangerZone() {
                         errorMessage={errors.confirmation?.message}
                         {...register('confirmation')}
                     />
-                    {serverError && <p className='error-message'>{serverError}</p>}
                     <div className='danger-actions'>
                         <Button type='button' variant='secondary' onClick={handleClose}>Cancel</Button>
                         <Button type='submit' variant='danger' disabled={!canSubmit || isSubmitting}>

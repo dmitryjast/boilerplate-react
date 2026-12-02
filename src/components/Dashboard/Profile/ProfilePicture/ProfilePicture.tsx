@@ -1,24 +1,37 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { isAxiosError } from 'axios';
+import { Camera, Pencil, Upload, Trash2 } from 'lucide-react';
 import { useAuth } from '../../../../context/AuthContext';
+import { useToast } from '../../../../context/ToastContext';
 import { usersApi } from '../../../../api/users/users.api';
 
 import Avatar from '../../../ui/Avatar/Avatar';
-import Button from '../../../ui/Button/Button';
+import DropDown from '../../../ui/DropDown/DropDown';
+import Badge from '../../../ui/Badge/Badge';
 
 import './ProfilePicture.scss';
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_SIZE = 2 * 1024 * 1024
 
-export default function ProfilePicture() {
+interface ProfilePictureProps {
+    displayName?: string;
+}
+
+export default function ProfilePicture({ displayName }: ProfilePictureProps) {
 
     const { user, refreshUser } = useAuth()
+    const toast = useToast()
     const inputRef = useRef<HTMLInputElement>(null)
     const [preview, setPreview] = useState<string | null>(null)
     const [uploading, setUploading] = useState(false)
     const [removing, setRemoving] = useState(false)
     const [error, setError] = useState<string | null>(null)
+
+    const hasPicture = !!user?.userPicture
+    const isBusy = uploading || removing
+
+    const openFilePicker = () => inputRef.current?.click()
 
     useEffect(() => {
         if(!preview) return
@@ -45,6 +58,7 @@ export default function ProfilePicture() {
         try {
             await usersApi.uploadPicture(file)
             await refreshUser()
+            toast('Photo updated')
         } catch (err) {
             const status = isAxiosError(err) ? err.response?.status : undefined
             const message = isAxiosError(err) ? err.response?.data?.message : undefined
@@ -54,9 +68,9 @@ export default function ProfilePicture() {
             } else if(status === 400 && typeof message === 'string') {
                 setError(message)
             } else if(status === 429) {
-                setError('Too many attempts. Please try again later.')
+                toast('Too many attempts. Please try again later.', 'error')
             } else {
-                setError('Could not upload the image. Please try again.')
+                toast('Could not upload the image. Please try again.', 'error')
             }
         } finally {
             setPreview(null)
@@ -70,8 +84,9 @@ export default function ProfilePicture() {
         try {
             await usersApi.removePicture()
             await refreshUser()
+            toast('Photo removed')
         } catch {
-            setError('Could not remove the image. Please try again.')
+            toast('Could not remove the image. Please try again.', 'error')
         } finally {
             setRemoving(false)
         }
@@ -80,33 +95,52 @@ export default function ProfilePicture() {
     return (
         <div className='profile-picture'>
             <div className={`profile-picture-image ${uploading ? 'uploading' : ''}`}>
-                <Avatar name={user?.name} src={preview ?? user?.userPicture} size={64} />
-            </div>
-            <div className='profile-picture-actions'>
-                <div className='actions-row'>
-                    <Button
-                        type='button'
-                        variant='secondary'
-                        onClick={() => inputRef.current?.click()}
-                        disabled={uploading || removing}
-                    >
-                        {uploading ? 'Uploading...' : 'Upload photo'}
-                    </Button>
-                    {user?.userPicture && (
-                        <Button
+                <button
+                    type='button'
+                    className='profile-picture-trigger'
+                    aria-label={hasPicture ? 'Change photo' : 'Upload photo'}
+                    onClick={openFilePicker}
+                    disabled={isBusy}
+                >
+                    <Avatar name={user?.name} src={preview ?? user?.userPicture} size={64} />
+                    <span className='profile-picture-overlay'>
+                        <Camera size={20} />
+                    </span>
+                </button>
+                <div className='profile-picture-edit'>
+                    {hasPicture && !isBusy ? (
+                        <DropDown
+                            label={
+                                <button type='button' className='profile-picture-badge' aria-label='Edit photo'>
+                                    <Pencil size={14} />
+                                </button>
+                            }
+                            items={[
+                                { label: 'Change photo', icon: <Upload size={16} />, onClick: openFilePicker },
+                                { label: 'Remove photo', icon: <Trash2 size={16} />, onClick: handleRemove, danger: true },
+                            ]}
+                        />
+                    ) : (
+                        <button
                             type='button'
-                            variant='secondary'
-                            onClick={handleRemove}
-                            disabled={uploading || removing}
+                            className='profile-picture-badge'
+                            aria-label='Upload photo'
+                            onClick={openFilePicker}
+                            disabled={isBusy}
                         >
-                            {removing ? 'Removing...' : 'Remove'}
-                        </Button>
+                            <Pencil size={14} />
+                        </button>
                     )}
                 </div>
-                {error
-                    ? <p className='profile-picture-error'>{error}</p>
-                    : <p className='profile-picture-hint'>JPG, PNG or WebP, up to 2 MB.</p>
-                }
+            </div>
+            <div className='profile-picture-info'>
+                <p className='profile-picture-name'>{displayName || user?.name}</p>
+                <Badge variant='accent' className='profile-picture-role'>{user?.userRole}</Badge>
+                {error ? (
+                    <p className='profile-picture-error'>{error}</p>
+                ) : isBusy && (
+                    <p className='profile-picture-hint'>{uploading ? 'Uploading...' : 'Removing...'}</p>
+                )}
                 <input
                     ref={inputRef}
                     type='file'

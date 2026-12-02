@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { isAxiosError } from 'axios';
 import { CircleCheck, CircleAlert, MailCheck } from 'lucide-react'
 import { useAuth } from '../../../../context/AuthContext';
+import { useToast } from '../../../../context/ToastContext';
 import { usersApi } from '../../../../api/users/users.api';
 import { emailChangeSchema, type EmailChangeFormData } from '../../../../schemas/emailChange.schema';
 
@@ -17,7 +18,7 @@ import './ProfileEmail.scss';
 export default function ProfileEmail() {
 
     const { user, refreshUser } = useAuth()
-    const [serverError, setServerError] = useState<string | null>(null)
+    const toast = useToast()
     const [cancelling, setCancelling] = useState(false)
 
     const values = useMemo(() => ({
@@ -34,10 +35,10 @@ export default function ProfileEmail() {
     const isChanged = newEmail.trim().toLowerCase() !== (user?.email ?? '').toLowerCase()
 
     const onSubmit = async (data: EmailChangeFormData) => {
-        setServerError(null)
         try {
             await usersApi.requestEmailChange(data)
             await refreshUser()
+            toast(`Confirmation sent to ${data.newEmail}`)
         } catch (error) {
             const status = isAxiosError(error) ? error.response?.status : undefined
             const message = isAxiosError(error) ? error.response?.data?.message : undefined
@@ -49,9 +50,9 @@ export default function ProfileEmail() {
             } else if(status === 409) {
                 setError('newEmail', { message: 'This email is already in use.' })
             } else if(status === 429) {
-                setServerError('Too many attempts. Please try again later.')
+                toast('Too many attempts. Please try again later.', 'error')
             } else {
-                setServerError('Something went wrong. Please try again.')
+                toast('Something went wrong. Please try again.', 'error')
             }
         }
     }
@@ -63,13 +64,13 @@ export default function ProfileEmail() {
     }
 
     const handleCancel = async () => {
-        setServerError(null)
         setCancelling(true)
         try {
             await usersApi.cancelEmailChange()
             await refreshUser()
+            toast('Email change cancelled')
         } catch {
-            setServerError('Could not cancel the change. Please try again.')
+            toast('Could not cancel the change. Please try again.', 'error')
         } finally {
             setCancelling(false)
         }
@@ -81,12 +82,9 @@ export default function ProfileEmail() {
                 title='Email'
                 description='The email address used to sign in and receive notifications.'
                 footer={
-                    <>
-                        {serverError && <p className='form-message error'>{serverError}</p>}
-                        <Button type='submit' disabled={!isChanged || isSubmitting}>
-                            {isSubmitting ? 'Sending...' : 'Send confirmation'}
-                        </Button>
-                    </>
+                    <Button type='submit' disabled={!isChanged || isSubmitting}>
+                        {isSubmitting ? 'Sending...' : 'Send confirmation'}
+                    </Button>
                 }
             >
                 {user?.pendingEmail && (

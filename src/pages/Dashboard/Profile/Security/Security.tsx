@@ -1,9 +1,8 @@
+import DashboardContentColumns from '../../../../components/Dashboard/DashboardContentColumns/DashboardContentColumns';
 import ChangePasswordForm from '../../../../components/Dashboard/Profile/ChangePasswordForm/ChangePasswordForm';
 import SignOutOtherDevices from '../../../../components/Dashboard/Profile/SignOutOtherDevices/SignOutOtherDevices';
 
 import { SITE_NAME } from '../../../../data/constants';
-
-import './Security.scss';
 
 export default function Security() {
 
@@ -12,10 +11,14 @@ export default function Security() {
     return (
         <>
             <title>{`${title} | Profile | ${SITE_NAME}`}</title>
-            <div className='section-profile-security'>
-                <ChangePasswordForm />
-                <SignOutOtherDevices />
-            </div>
+            <DashboardContentColumns className='section-profile-security'>
+                <DashboardContentColumns.Main>
+                    <ChangePasswordForm />
+                </DashboardContentColumns.Main>
+                <DashboardContentColumns.Aside>
+                    <SignOutOtherDevices />
+                </DashboardContentColumns.Aside>
+            </DashboardContentColumns>
         </>
     )
 }

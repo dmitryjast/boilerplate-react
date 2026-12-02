@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react';
-import { Copy, Check } from 'lucide-react'
+import { Copy } from 'lucide-react'
 import { useAuth } from '../../../../context/AuthContext';
+import { useToast } from '../../../../context/ToastContext';
 
 import ContentBlock from '../../../ui/ContentBlock/ContentBlock';
-import Badge from '../../../ui/Badge/Badge';
 
 import './ProfileDetails.scss';
 
@@ -20,21 +19,15 @@ const formatDate = (value?: Date | string, withTime = false) => {
 export default function ProfileDetails() {
 
     const { user } = useAuth()
-    const [copied, setCopied] = useState(false)
-
-    useEffect(() => {
-        if(!copied) return
-        const timeout = setTimeout(() => setCopied(false), 2000)
-        return () => clearTimeout(timeout)
-    }, [copied])
+    const toast = useToast()
 
     const handleCopy = async () => {
         if(!user) return
         try {
             await navigator.clipboard.writeText(String(user.id))
-            setCopied(true)
-        } catch (err) {
-            console.error(err)
+            toast('Account ID copied')
+        } catch {
+            toast('Could not copy. Please copy it manually.', 'error')
         }
     }
 
@@ -46,14 +39,12 @@ export default function ProfileDetails() {
         >
             <dl className='details-list'>
                 <div className='details-row'>
-                    <dt>Role</dt>
-                    <dd>
-                        <Badge variant='accent' className='details-role'>{user?.userRole}</Badge>
-                    </dd>
-                </div>
-                <div className='details-row'>
                     <dt>Member since</dt>
                     <dd>{formatDate(user?.createdAt)}</dd>
+                </div>
+                <div className='details-row'>
+                    <dt>Email verified</dt>
+                    <dd>{user?.verifiedAt ? formatDate(user.verifiedAt) : 'Not verified'}</dd>
                 </div>
                 <div className='details-row'>
                     <dt>Last updated</dt>
@@ -66,11 +57,11 @@ export default function ProfileDetails() {
                         <button
                             type='button'
                             className='details-copy'
-                            aria-label={copied ? 'Copied' : 'Copy account ID'}
-                            title={copied ? 'Copied' : 'Copy'}
+                            aria-label='Copy account ID'
+                            title='Copy'
                             onClick={handleCopy}
                         >
-                            {copied ? <Check size={16} /> : <Copy size={16} />}
+                            <Copy size={16} />
                         </button>
                     </dd>
                 </div>

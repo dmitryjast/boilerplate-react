@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { isAxiosError } from 'axios';
 import { authApi } from '../../../../api/auth/auth.api';
+import { useToast } from '../../../../context/ToastContext';
 
 import ContentBlock from '../../../ui/ContentBlock/ContentBlock';
 import Button from '../../../ui/Button/Button';
@@ -9,22 +10,19 @@ import './SignOutOtherDevices.scss';
 
 export default function SignOutOtherDevices() {
 
+    const toast = useToast()
     const [submitting, setSubmitting] = useState(false)
-    const [done, setDone] = useState(false)
-    const [error, setError] = useState<string | null>(null)
 
     const handleSignOut = async () => {
-        setError(null)
-        setDone(false)
         setSubmitting(true)
         try {
             await authApi.endOtherSessions()
-            setDone(true)
+            toast('Signed out of all other devices')
         } catch (err) {
             if(isAxiosError(err) && err.response?.status === 429) {
-                setError('Too many attempts. Please try again later.')
+                toast('Too many attempts. Please try again later.', 'error')
             } else {
-                setError('Could not sign out other devices. Please try again.')
+                toast('Could not sign out other devices. Please try again.', 'error')
             }
         } finally {
             setSubmitting(false)
@@ -37,13 +35,9 @@ export default function SignOutOtherDevices() {
             title='Sign out of other devices'
             description="Ends every session except this one. Use it if you forgot to sign out somewhere or don't recognize recent activity."
             footer={
-                <>
-                    {error && <p className='form-message error'>{error}</p>}
-                    {done && !error && <p className='form-message success'>Other sessions ended</p>}
-                    <Button type='button' variant='secondary' onClick={handleSignOut} disabled={submitting}>
-                        {submitting ? 'Signing out...' : 'Sign out of all other devices'}
-                    </Button>
-                </>
+                <Button type='button' variant='secondary' onClick={handleSignOut} disabled={submitting}>
+                    {submitting ? 'Signing out...' : 'Sign out of all other devices'}
+                </Button>
             }
         />
     )

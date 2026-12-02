@@ -147,6 +147,28 @@
   }
 }
 
+.section-toasts {
+  .container {
+    .section-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      h3 {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--color-text-secondary);
+      }
+      .buttons-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+      }
+    }
+  }
+}
+
 .section-accordion {
     .container {
     .section-inner {
